@@ -30,6 +30,25 @@ source .venv/bin/activate
 python bot.py
 ```
 
+## Run With Docker
+
+For one bot, `docker compose` is not strictly required. It is still convenient because it
+keeps the `.env` wiring, restart policy, and service name in one place.
+
+```bash
+cp .env.example .env
+# fill .env
+docker compose up -d --build
+docker compose logs -f bot
+```
+
+Without compose:
+
+```bash
+docker build -t telegram-dify-bot .
+docker run -d --env-file .env --restart unless-stopped --name telegram-dify-bot telegram-dify-bot
+```
+
 ## How It Sends To Dify In Workflow Mode
 
 The bot sends:
