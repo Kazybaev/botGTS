@@ -12,6 +12,7 @@ COPY req.txt .
 RUN pip install --no-cache-dir -r req.txt
 
 COPY bot.py .
+COPY telegram_dify_bot ./telegram_dify_bot
 
 RUN chown -R bot:bot /app
 USER bot

@@ -9,6 +9,16 @@ dependencies = [
     "python-telegram-bot>=21.0",
 ]
 
+[project.scripts]
+telegram-dify-bot = "telegram_dify_bot.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["telegram_dify_bot*"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"
